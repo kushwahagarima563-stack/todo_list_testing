@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+
+test('test todo app @sanity ', async ({ page }) => {
+  await page.goto('https://todomvc.com/examples/react/dist/#/');
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').fill('by');
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').fill('buy grocery');
+  await page.getByTestId('text-input').press('Enter');
+  await page.getByTestId('text-input').fill('go to walk');
+  await page.getByTestId('text-input').press('Enter');
+  await page.getByTestId('text-input').fill('rest');
+  await page.getByTestId('text-input').press('Enter');
+  await page.getByTestId('text-input').fill('buy new outfit');
+  await page.getByTestId('text-input').press('Enter');
+  await page.getByText('rest').click();
+  await page.getByText('rest').click();
+  await page.getByRole('listitem').filter({ hasText: 'rest' }).getByTestId('todo-item-toggle').check();
+  await page.getByText('go to walk').click();
+  await page.getByRole('listitem').filter({ hasText: 'go to walk' }).getByTestId('todo-item-toggle').check();
+  await page.getByRole('link', { name: 'Active' }).click();
+  await page.getByRole('link', { name: 'Completed' }).click();
+  await page.getByRole('link', { name: 'All' }).click();
+  await page.getByText('buy new outfit').click();
+  await page.getByText('buy grocery').click();
+  await page.getByRole('listitem').filter({ hasText: 'buy grocery' }).getByTestId('todo-item-toggle').check();
+  await page.getByText('buy new outfit').click();
+  await page.getByRole('listitem').filter({ hasText: 'buy new outfit' }).getByTestId('todo-item-toggle').check();
+  await page.getByRole('link', { name: 'Completed' }).click();
+  await page.getByTestId('footer').click();
+  //await page.getByText('buy grocery').click();
+  //await page.getByRole('listitem').filter({ hasText: 'buy grocery' }).getByTestId('todo-item-toggle').uncheck();
+  await page.goto('https://todomvc.com/examples/react/dist/#/completed');
+});
